@@ -3,130 +3,74 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>اختبار الوعي في البيئة الإدارية</title>
 <style>
-body {
-  font-family: Arial, sans-serif;
-  background: #eaf3ff;
-  color: #183153;
-  margin: 0;
-  padding: 20px;
-}
-.container {
-  max-width: 650px;
-  margin: auto;
-  background: white;
-  padding: 22px;
-  border-radius: 15px;
-}
-h2 {
-  text-align: center;
-  color: #176bba;
-}
-.intro {
-  text-align: center;
-  color: #56718e;
-}
-.question {
-  border: 1px solid #cbdcf0;
-  border-radius: 10px;
-  padding: 14px;
-  margin: 15px 0;
-}
-.question p {
-  font-weight: bold;
-}
-label {
-  display: block;
-  padding: 10px;
-  margin: 6px 0;
-  background: #f0f6ff;
-  border-radius: 7px;
-}
-button {
-  width: 100%;
-  padding: 14px;
-  background: #176bba;
-  color: white;
-  border: 0;
-  border-radius: 8px;
-  font-size: 17px;
-}
-#result {
-  display: none;
-  text-align: center;
-  padding: 20px;
-  margin-top: 15px;
-  background: #e4f2ff;
-  border-radius: 10px;
-}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#eaf3ff;margin:0;padding:20px;color:#183b63}
+.container{max-width:650px;margin:25px auto;background:#fff;padding:24px;border-radius:18px;box-shadow:0 5px 25px #174b8020}
+h2{text-align:center;color:#1456a0;line-height:1.6}
+.intro{text-align:center;color:#64748b;line-height:1.8}
+.question{background:#fff;border:1px solid #c9def5;border-radius:14px;padding:16px;margin:18px 0}
+.question p{font-weight:bold;color:#1456a0;line-height:1.8}
+label{display:block;padding:13px;background:#edf4fc;border-radius:10px;margin:10px 0;cursor:pointer;line-height:1.7}
+label:has(input:checked){background:#d5e8ff;border:1px solid #2676c9}
+input{margin-left:8px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#1769b0;color:white;font-size:18px;cursor:pointer;margin-top:12px}
+#result{display:none;text-align:center;padding:22px;margin-top:20px;background:#e1efff;color:#1456a0;border-radius:12px;font-size:21px;font-weight:bold}
 </style>
 </head>
 <body>
 <div class="container">
 <h2>اختبر نسبة وعيك في البيئة الإدارية</h2>
 <p class="intro">أجب عن الأسئلة التالية لمعرفة مستوى وعيك الإداري.</p>
-
 <form id="quiz">
 <div id="questions"></div>
 <button type="submit">إرسال الإجابات</button>
 </form>
-
 <div id="result"></div>
 </div>
-
 <script>
-const questions = [
-{
-q:"ماذا يعني الوعي الإداري؟",
-a:["معرفة المهام والمسؤوليات والالتزام بها.","تنفيذ العمل دون تخطيط.","الاعتماد على الآخرين في أداء المهام."],
-c:0
-},
-{
-q:"ما التصرف الصحيح عند حدوث خلاف مع زميل العمل؟",
-a:["تجاهله تماماً.","التعامل معه بهدوء وحل الخلاف بالحوار.","نقل الخلاف إلى بقية الزملاء."],
-c:1
-},
-{
-q:"لماذا يعد الالتزام بمواعيد العمل مهماً؟",
-a:["لأنه يعزز الانضباط ويحسن سير العمل.","لأنه أمر شكلي فقط.","لأنه يخص الإدارة وحدها."],
-c:0
-},
-{
-q:"ماذا تفعل إذا لاحظت خطأً في العمل؟",
-a:["أتجاهله.","أحمّل زميلي المسؤولية.","أبلغ المسؤول وأساهم في تصحيح الخطأ."],
-c:2
-},
-{
-q:"ما أثر الوعي الإداري على المنشأة؟",
-a:["زيادة المشكلات الإدارية.","تحسين الأداء وتنظيم العمل وزيادة الإنتاجية.","تقليل التعاون بين الموظفين."],
-c:1
-}
+const questions=[
+["ماذا يعني الوعي الإداري؟",["معرفة المهام والمسؤوليات والالتزام بها.","تنفيذ العمل دون تخطيط.","الاعتماد على الآخرين في أداء المهام."],0],
+["ما التصرف الصحيح عند حدوث خلاف مع زميل العمل؟",["تجاهله تماماً.","التعامل معه بهدوء وحل الخلاف بالحوار.","نقل الخلاف إلى بقية الزملاء."],1],
+["لماذا يعد الالتزام بمواعيد العمل مهماً؟",["لأنه يعزز الانضباط ويحسن سير العمل.","لأنه أمر شكلي فقط.","لأنه يخص الإدارة وحدها."],0],
+["ماذا تفعل إذا لاحظت خطأً في العمل؟",["أتجاهله.","أحمّل زميلي المسؤولية.","أبلغ المسؤول وأساهم في تصحيح الخطأ."],2],
+["ما أثر الوعي الإداري على المنشأة؟",["زيادة المشكلات الإدارية.","تحسين الأداء وتنظيم العمل وزيادة الإنتاجية.","تقليل التعاون بين الموظفين."],1]
 ];
-
-const letters = ["أ","ب","ج"];
-const area = document.getElementById("questions");
-
+const letters=["أ","ب","ج"];
+const area=document.getElementById("questions");
 questions.forEach((q,i)=>{
-let html = `<div class="question"><p>السؤال ${i+1}: ${q.q}</p>`;
-q.a.forEach((a,j)=>{
-html += `<label><input type="radio" name="q${i}" value="${j}" required> ${letters[j]}. ${a}</label>`;
+let div=document.createElement("div");
+div.className="question";
+let p=document.createElement("p");
+p.textContent="السؤال "+(i+1)+": "+q[0];
+div.appendChild(p);
+q[1].forEach((a,j)=>{
+let label=document.createElement("label");
+let radio=document.createElement("input");
+radio.type="radio";
+radio.name="q"+i;
+radio.value=j;
+radio.required=true;
+label.appendChild(radio);
+label.appendChild(document.createTextNode(letters[j]+". "+a));
+div.appendChild(label);
 });
-html += `</div>`;
-area.innerHTML += html;
+area.appendChild(div);
 });
-
 document.getElementById("quiz").addEventListener("submit",function(e){
 e.preventDefault();
 let score=0;
-questions.forEach((q,i)=>{
-let answer=document.querySelector(`input[name="q${i}"]:checked`);
-if(answer && Number(answer.value)===q.c) score++;
-});
-const result=document.getElementById("result");
+for(let i=0;i<questions.length;i++){
+let answer=document.querySelector('input[name="q'+i+'"]:checked');
+if(!answer)return;
+if(Number(answer.value)===questions[i][2])score++;
+}
+this.style.display="none";
+let result=document.getElementById("result");
 result.style.display="block";
-result.innerHTML=`<h3>نتيجتك: ${score} من 5</h3><p>${score===5?"ممتاز! لديك وعي إداري متميز.":score>=3?"جيد! لديك مستوى جيد من الوعي الإداري.":"حاول مرة أخرى وطوّر معرفتك الإدارية."}</p><button type="button" onclick="location.reload()">إعادة الاختبار</button>`;
+result.textContent="انتهى الاختبار! نتيجتك: "+score+" من 5";
 });
 </script>
 </body>
